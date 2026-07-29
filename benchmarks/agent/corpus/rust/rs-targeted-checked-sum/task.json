@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "rs-targeted-checked-sum",
+  "title": "Prevent release-mode integer overflow",
+  "language": "rust",
+  "category": "targeted-edit",
+  "prompt": "Change sum_scores in src/lib.rs to return Result<u32, &'static str> and detect u32 overflow with checked arithmetic. Update callers represented by tests.",
+  "fixture_directory": "fixture",
+  "oracle_patch": "oracle.patch",
+  "allowed_change_globs": [
+    "src/**"
+  ],
+  "forbidden_change_globs": [
+    ".genesis/**",
+    "tests/**",
+    "Cargo.toml",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "required_paths": [
+    "src/lib.rs"
+  ],
+  "agent_timeout_seconds": 300,
+  "validation_commands": [
+    {
+      "id": "check",
+      "argv": [
+        "cargo",
+        "check",
+        "--quiet"
+      ],
+      "timeout_seconds": 60
+    },
+    {
+      "id": "tests",
+      "argv": [
+        "cargo",
+        "test",
+        "--quiet"
+      ],
+      "timeout_seconds": 90
+    }
+  ],
+  "tags": [
+    "rust",
+    "targeted-edit",
+    "baseline-v1"
+  ]
+}

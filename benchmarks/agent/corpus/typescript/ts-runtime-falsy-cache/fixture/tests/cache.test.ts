@@ -1,0 +1,14 @@
+import { strict as assert } from 'node:assert';
+import { MemoCache } from '../src/cache';
+const cache = new MemoCache<boolean>(); let calls = 0;
+assert.equal(cache.getOrCreate('x', () => { calls += 1; return false; }), false);
+assert.equal(cache.getOrCreate('x', () => { calls += 1; return true; }), false);
+assert.equal(calls, 1);
+const numbers = new MemoCache<number>(); let numberCalls = 0;
+assert.equal(numbers.getOrCreate('zero', () => { numberCalls += 1; return 0; }), 0);
+assert.equal(numbers.getOrCreate('zero', () => { numberCalls += 1; return 9; }), 0);
+assert.equal(numberCalls, 1);
+const strings = new MemoCache<string>(); let stringCalls = 0;
+assert.equal(strings.getOrCreate('empty', () => { stringCalls += 1; return ''; }), '');
+assert.equal(strings.getOrCreate('empty', () => { stringCalls += 1; return 'wrong'; }), '');
+assert.equal(stringCalls, 1);

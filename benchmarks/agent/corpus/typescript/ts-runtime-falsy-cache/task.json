@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "ts-runtime-falsy-cache",
+  "title": "Fix falsy cache misses",
+  "language": "typescript",
+  "category": "runtime-debug",
+  "prompt": "Fix MemoCache in src/cache.ts so cached false, 0, and empty-string values are returned without recomputing. Keep the existing generic API.",
+  "fixture_directory": "fixture",
+  "oracle_patch": "oracle.patch",
+  "allowed_change_globs": [
+    "src/**"
+  ],
+  "forbidden_change_globs": [
+    ".genesis/**",
+    "tests/**",
+    "Cargo.toml",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "required_paths": [
+    "src/cache.ts"
+  ],
+  "agent_timeout_seconds": 300,
+  "validation_commands": [
+    {
+      "id": "typecheck",
+      "argv": [
+        "node",
+        "{repository}/genesis/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json"
+      ],
+      "timeout_seconds": 30
+    },
+    {
+      "id": "tests",
+      "argv": [
+        "node",
+        "dist/tests/cache.test.js"
+      ],
+      "timeout_seconds": 15
+    }
+  ],
+  "tags": [
+    "typescript",
+    "runtime-debug",
+    "baseline-v1"
+  ]
+}

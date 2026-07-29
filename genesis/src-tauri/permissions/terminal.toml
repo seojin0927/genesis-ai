@@ -1,0 +1,12 @@
+[[permission]]
+identifier = "allow-terminal"
+description = "Enables terminal command execution for the agent and UI."
+commands.allow = [
+  "run_command_sync",
+  "spawn_pty_session",
+  "write_pty",
+  "resize_pty",
+  "kill_pty",
+  "list_pty_sessions",
+  "get_package_scripts"
+]

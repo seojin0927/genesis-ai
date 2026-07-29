@@ -1,0 +1,22 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1,5 +1,7 @@
+-pub fn fetch_with_retry<F>(mut operation: F) -> Result<String, String>
+-where F: FnMut() -> Result<String, String> { operation() }
++pub mod retry;
++use retry::{retry, RetryPolicy};
++pub fn fetch_with_retry<F>(operation: F) -> Result<String, String>
++where F: FnMut() -> Result<String, String> { retry(operation, RetryPolicy { max_attempts: 3 }) }
+ #[cfg(test)] mod tests { use super::*; #[test] fn retries() {
+  let mut n=0; let value=fetch_with_retry(|| { n+=1; if n<3 {Err("x".into())} else {Ok("ok".into())} });
+  assert_eq!(value.unwrap(), "ok"); assert_eq!(n,3);
+--- /dev/null
++++ b/src/retry.rs
+@@ -0,0 +1,7 @@
++#[derive(Clone, Copy)] pub struct RetryPolicy { pub max_attempts: usize }
++pub fn retry<T, E, F>(mut operation: F, policy: RetryPolicy) -> Result<T, E>
++where F: FnMut() -> Result<T, E> {
++ let mut last = operation();
++ for _ in 1..policy.max_attempts { if last.is_ok() { return last; } last = operation(); }
++ last
++}

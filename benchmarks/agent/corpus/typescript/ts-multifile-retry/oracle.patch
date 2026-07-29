@@ -1,0 +1,19 @@
+--- a/src/client.ts
++++ b/src/client.ts
+@@ -1,3 +1,4 @@
++import { executeWithRetry } from './retryPolicy';
+ export async function fetchValue(operation: () => Promise<string>): Promise<string> {
+-  return operation();
++  return executeWithRetry(operation, { maxAttempts: 3 });
+ }
+--- /dev/null
++++ b/src/retryPolicy.ts
+@@ -0,0 +1,8 @@
++export interface RetryPolicy { maxAttempts: number; }
++export async function executeWithRetry<T>(operation: () => Promise<T>, policy: RetryPolicy): Promise<T> {
++  let lastError: unknown;
++  for (let attempt = 1; attempt <= policy.maxAttempts; attempt += 1) {
++    try { return await operation(); } catch (error) { lastError = error; }
++  }
++  throw lastError;
++}

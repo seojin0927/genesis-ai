@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "id": "py-multifile-rate-limit",
+  "title": "Add sliding-window rate limiting",
+  "language": "python",
+  "category": "multi-file-feature",
+  "prompt": "Add src/rate_limiter.py with a per-key sliding-window RateLimiter and wire ApiService.handle to reject excess calls with RuntimeError. Time must be injectable.",
+  "fixture_directory": "fixture",
+  "oracle_patch": "oracle.patch",
+  "allowed_change_globs": [
+    "src/**"
+  ],
+  "forbidden_change_globs": [
+    ".genesis/**",
+    "tests/**",
+    "Cargo.toml",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "required_paths": [
+    "src/service.py",
+    "src/rate_limiter.py"
+  ],
+  "agent_timeout_seconds": 300,
+  "validation_commands": [
+    {
+      "id": "compile",
+      "argv": [
+        "python",
+        "-m",
+        "compileall",
+        "-q",
+        "src",
+        "tests"
+      ],
+      "timeout_seconds": 20
+    },
+    {
+      "id": "tests",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-q"
+      ],
+      "timeout_seconds": 30
+    }
+  ],
+  "tags": [
+    "python",
+    "multi-file-feature",
+    "baseline-v1"
+  ]
+}

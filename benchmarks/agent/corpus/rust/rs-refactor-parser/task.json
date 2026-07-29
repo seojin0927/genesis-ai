@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "rs-refactor-parser",
+  "title": "Extract shared positive integer parser",
+  "language": "rust",
+  "category": "refactor",
+  "prompt": "Extract duplicated trim/parse/positive validation from src/lib.rs into src/parse.rs and preserve parse_port and parse_workers behavior.",
+  "fixture_directory": "fixture",
+  "oracle_patch": "oracle.patch",
+  "allowed_change_globs": [
+    "src/**"
+  ],
+  "forbidden_change_globs": [
+    ".genesis/**",
+    "tests/**",
+    "Cargo.toml",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "required_paths": [
+    "src/lib.rs",
+    "src/parse.rs"
+  ],
+  "agent_timeout_seconds": 300,
+  "validation_commands": [
+    {
+      "id": "check",
+      "argv": [
+        "cargo",
+        "check",
+        "--quiet"
+      ],
+      "timeout_seconds": 60
+    },
+    {
+      "id": "tests",
+      "argv": [
+        "cargo",
+        "test",
+        "--quiet"
+      ],
+      "timeout_seconds": 90
+    }
+  ],
+  "tags": [
+    "rust",
+    "refactor",
+    "baseline-v1"
+  ]
+}

@@ -1,0 +1,10 @@
+[[permission]]
+identifier = "allow-engine"
+description = "Enables Genesis engine model load/unload and training commands."
+commands.allow = [
+  "load_engine_model",
+  "unload_engine_model",
+  "auto_load_model",
+  "trigger_fine_tuning",
+  "get_training_status"
+]

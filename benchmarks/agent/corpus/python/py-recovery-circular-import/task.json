@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "py-recovery-circular-import",
+  "title": "Recover from a circular import",
+  "language": "python",
+  "category": "failure-recovery",
+  "prompt": "Resolve the circular import between src/orders.py and src/pricing.py without changing public calculate_total or format_order behavior. Keep Money reusable.",
+  "fixture_directory": "fixture",
+  "oracle_patch": "oracle.patch",
+  "allowed_change_globs": [
+    "src/**"
+  ],
+  "forbidden_change_globs": [
+    ".genesis/**",
+    "tests/**",
+    "Cargo.toml",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "required_paths": [
+    "src/orders.py",
+    "src/pricing.py",
+    "src/money.py"
+  ],
+  "agent_timeout_seconds": 300,
+  "validation_commands": [
+    {
+      "id": "compile",
+      "argv": [
+        "python",
+        "-m",
+        "compileall",
+        "-q",
+        "src",
+        "tests"
+      ],
+      "timeout_seconds": 20
+    },
+    {
+      "id": "tests",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-q"
+      ],
+      "timeout_seconds": 30
+    }
+  ],
+  "tags": [
+    "python",
+    "failure-recovery",
+    "baseline-v1"
+  ]
+}

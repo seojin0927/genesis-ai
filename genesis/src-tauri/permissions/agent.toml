@@ -1,0 +1,13 @@
+[[permission]]
+identifier = "allow-agent"
+description = "Enables Ollama chat, git, and agent-related commands."
+commands.allow = [
+  "check_ollama_status",
+  "pull_ollama_model",
+  "chat_with_ollama",
+  "chat_with_provider",
+  "chat_with_history",
+  "test_provider_connection",
+  "git_status",
+  "git_diff"
+]

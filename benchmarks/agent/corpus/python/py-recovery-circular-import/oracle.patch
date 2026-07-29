@@ -1,0 +1,21 @@
+--- /dev/null
++++ b/src/money.py
+@@ -0,0 +1,3 @@
++from dataclasses import dataclass
++@dataclass(frozen=True)
++class Money: cents: int
+--- a/src/orders.py
++++ b/src/orders.py
+@@ -1,2 +1,2 @@
+-from .pricing import Money
++from .money import Money
+ def format_order(amount: Money) -> str: return f'order:{amount.cents}'
+--- a/src/pricing.py
++++ b/src/pricing.py
+@@ -1,5 +1,2 @@
+-from dataclasses import dataclass
+-from .orders import format_order
+-@dataclass(frozen=True)
+-class Money: cents: int
++from .money import Money
+ def calculate_total(values: list[int]) -> Money: return Money(sum(values))

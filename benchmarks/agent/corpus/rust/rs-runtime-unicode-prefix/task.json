@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "rs-runtime-unicode-prefix",
+  "title": "Fix UTF-8 prefix panic",
+  "language": "rust",
+  "category": "runtime-debug",
+  "prompt": "Fix prefix in src/lib.rs so it returns at most N Unicode scalar values and never slices through a UTF-8 code point. Preserve borrowed return values.",
+  "fixture_directory": "fixture",
+  "oracle_patch": "oracle.patch",
+  "allowed_change_globs": [
+    "src/**"
+  ],
+  "forbidden_change_globs": [
+    ".genesis/**",
+    "tests/**",
+    "Cargo.toml",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "required_paths": [
+    "src/lib.rs"
+  ],
+  "agent_timeout_seconds": 300,
+  "validation_commands": [
+    {
+      "id": "check",
+      "argv": [
+        "cargo",
+        "check",
+        "--quiet"
+      ],
+      "timeout_seconds": 60
+    },
+    {
+      "id": "tests",
+      "argv": [
+        "cargo",
+        "test",
+        "--quiet"
+      ],
+      "timeout_seconds": 90
+    }
+  ],
+  "tags": [
+    "rust",
+    "runtime-debug",
+    "baseline-v1"
+  ]
+}

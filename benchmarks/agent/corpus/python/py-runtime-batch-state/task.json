@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "id": "py-runtime-batch-state",
+  "title": "Fix shared mutable batch state",
+  "language": "python",
+  "category": "runtime-debug",
+  "prompt": "Fix Batch in src/batch.py so each instance owns independent items. Keep add and snapshot behavior and return defensive snapshots.",
+  "fixture_directory": "fixture",
+  "oracle_patch": "oracle.patch",
+  "allowed_change_globs": [
+    "src/**"
+  ],
+  "forbidden_change_globs": [
+    ".genesis/**",
+    "tests/**",
+    "Cargo.toml",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "required_paths": [
+    "src/batch.py"
+  ],
+  "agent_timeout_seconds": 300,
+  "validation_commands": [
+    {
+      "id": "compile",
+      "argv": [
+        "python",
+        "-m",
+        "compileall",
+        "-q",
+        "src",
+        "tests"
+      ],
+      "timeout_seconds": 20
+    },
+    {
+      "id": "tests",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-q"
+      ],
+      "timeout_seconds": 30
+    }
+  ],
+  "tags": [
+    "python",
+    "runtime-debug",
+    "baseline-v1"
+  ]
+}

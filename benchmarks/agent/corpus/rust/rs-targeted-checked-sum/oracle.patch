@@ -1,0 +1,10 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1,5 +1,5 @@
+-pub fn sum_scores(values: &[u32]) -> u32 {
+-    values.iter().copied().sum()
++pub fn sum_scores(values: &[u32]) -> Result<u32, &'static str> {
++    values.iter().try_fold(0u32, |sum, value| sum.checked_add(*value).ok_or("score overflow"))
+ }
+ #[cfg(test)] mod tests { use super::*; #[test] fn overflow_is_reported() {
+     assert!(sum_scores(&[u32::MAX, 1]).is_err());

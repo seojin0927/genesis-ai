@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "ts-recovery-missing-module",
+  "title": "Recover a missing imported module",
+  "language": "typescript",
+  "category": "failure-recovery",
+  "prompt": "The project does not compile because src/score.ts imports a missing module. Implement src/clamp.ts with a type-safe clamp(value, min, max), reject min > max, and preserve score.ts behavior.",
+  "fixture_directory": "fixture",
+  "oracle_patch": "oracle.patch",
+  "allowed_change_globs": [
+    "src/**"
+  ],
+  "forbidden_change_globs": [
+    ".genesis/**",
+    "tests/**",
+    "Cargo.toml",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "required_paths": [
+    "src/score.ts",
+    "src/clamp.ts"
+  ],
+  "agent_timeout_seconds": 300,
+  "validation_commands": [
+    {
+      "id": "typecheck",
+      "argv": [
+        "node",
+        "{repository}/genesis/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json"
+      ],
+      "timeout_seconds": 30
+    },
+    {
+      "id": "tests",
+      "argv": [
+        "node",
+        "dist/tests/score.test.js"
+      ],
+      "timeout_seconds": 15
+    }
+  ],
+  "tags": [
+    "typescript",
+    "failure-recovery",
+    "baseline-v1"
+  ]
+}

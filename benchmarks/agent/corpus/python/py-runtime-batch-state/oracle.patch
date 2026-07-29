@@ -1,0 +1,11 @@
+--- a/src/batch.py
++++ b/src/batch.py
+@@ -1,5 +1,5 @@
+ class Batch:
+-    def __init__(self, items: list[str] = []):
+-        self.items = items
++    def __init__(self, items: list[str] | None = None):
++        self.items = list(items) if items is not None else []
+     def add(self, item: str) -> None: self.items.append(item)
+-    def snapshot(self) -> list[str]: return self.items
++    def snapshot(self) -> list[str]: return list(self.items)

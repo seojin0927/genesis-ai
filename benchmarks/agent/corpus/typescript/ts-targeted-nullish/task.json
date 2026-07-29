@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "ts-targeted-nullish",
+  "title": "Preserve explicit zero configuration",
+  "language": "typescript",
+  "category": "targeted-edit",
+  "prompt": "Fix src/config.ts so resolveTimeout preserves an explicit timeout of 0 while still using 5000 for null or undefined. Do not change the public API.",
+  "fixture_directory": "fixture",
+  "oracle_patch": "oracle.patch",
+  "allowed_change_globs": [
+    "src/**"
+  ],
+  "forbidden_change_globs": [
+    ".genesis/**",
+    "tests/**",
+    "Cargo.toml",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "required_paths": [
+    "src/config.ts"
+  ],
+  "agent_timeout_seconds": 300,
+  "validation_commands": [
+    {
+      "id": "typecheck",
+      "argv": [
+        "node",
+        "{repository}/genesis/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json"
+      ],
+      "timeout_seconds": 30
+    },
+    {
+      "id": "tests",
+      "argv": [
+        "node",
+        "dist/tests/config.test.js"
+      ],
+      "timeout_seconds": 15
+    }
+  ],
+  "tags": [
+    "typescript",
+    "targeted-edit",
+    "baseline-v1"
+  ]
+}

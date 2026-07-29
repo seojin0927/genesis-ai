@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "ts-refactor-number-parser",
+  "title": "Extract duplicated number parsing",
+  "language": "typescript",
+  "category": "refactor",
+  "prompt": "Extract the duplicated finite-number parsing in src/metrics.ts into src/parseFiniteNumber.ts and reuse it without changing exported behavior.",
+  "fixture_directory": "fixture",
+  "oracle_patch": "oracle.patch",
+  "allowed_change_globs": [
+    "src/**"
+  ],
+  "forbidden_change_globs": [
+    ".genesis/**",
+    "tests/**",
+    "Cargo.toml",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "required_paths": [
+    "src/metrics.ts",
+    "src/parseFiniteNumber.ts"
+  ],
+  "agent_timeout_seconds": 300,
+  "validation_commands": [
+    {
+      "id": "typecheck",
+      "argv": [
+        "node",
+        "{repository}/genesis/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json"
+      ],
+      "timeout_seconds": 30
+    },
+    {
+      "id": "tests",
+      "argv": [
+        "node",
+        "dist/tests/metrics.test.js"
+      ],
+      "timeout_seconds": 15
+    }
+  ],
+  "tags": [
+    "typescript",
+    "refactor",
+    "baseline-v1"
+  ]
+}

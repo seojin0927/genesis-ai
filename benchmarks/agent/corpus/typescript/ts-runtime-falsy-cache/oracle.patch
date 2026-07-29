@@ -1,0 +1,12 @@
+--- a/src/cache.ts
++++ b/src/cache.ts
+@@ -1,8 +1,7 @@
+ export class MemoCache<T> {
+   private readonly values = new Map<string, T>();
+   getOrCreate(key: string, factory: () => T): T {
+-    const cached = this.values.get(key);
+-    if (cached) return cached;
++    if (this.values.has(key)) return this.values.get(key) as T;
+     const value = factory(); this.values.set(key, value); return value;
+   }
+ }

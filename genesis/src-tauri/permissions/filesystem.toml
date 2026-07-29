@@ -1,0 +1,21 @@
+[[permission]]
+identifier = "allow-filesystem"
+description = "Enables folder picker and file system operations for the project explorer."
+commands.allow = [
+  "select_directory",
+  "set_active_project_root",
+  "read_file",
+  "write_file",
+  "create_file",
+  "delete_file",
+  "rename_file",
+  "move_file",
+  "mkdir",
+  "list_directory",
+  "scan_directory",
+  "search_files",
+  "grep_search",
+  "get_desktop_path",
+  "create_project_dir",
+  "write_project_file"
+]

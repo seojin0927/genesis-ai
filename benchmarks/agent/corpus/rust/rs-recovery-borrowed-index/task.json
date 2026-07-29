@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "rs-recovery-borrowed-index",
+  "title": "Recover invalid borrowed index ownership",
+  "language": "rust",
+  "category": "failure-recovery",
+  "prompt": "The crate fails borrow checking because build_index returns references to owned loop values. Redesign it to return an owned HashMap<String, usize> with last-write-wins.",
+  "fixture_directory": "fixture",
+  "oracle_patch": "oracle.patch",
+  "allowed_change_globs": [
+    "src/**"
+  ],
+  "forbidden_change_globs": [
+    ".genesis/**",
+    "tests/**",
+    "Cargo.toml",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "required_paths": [
+    "src/lib.rs"
+  ],
+  "agent_timeout_seconds": 300,
+  "validation_commands": [
+    {
+      "id": "check",
+      "argv": [
+        "cargo",
+        "check",
+        "--quiet"
+      ],
+      "timeout_seconds": 60
+    },
+    {
+      "id": "tests",
+      "argv": [
+        "cargo",
+        "test",
+        "--quiet"
+      ],
+      "timeout_seconds": 90
+    }
+  ],
+  "tags": [
+    "rust",
+    "failure-recovery",
+    "baseline-v1"
+  ]
+}

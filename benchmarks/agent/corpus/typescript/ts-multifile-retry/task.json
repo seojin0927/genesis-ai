@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "ts-multifile-retry",
+  "title": "Add deterministic retry policy",
+  "language": "typescript",
+  "category": "multi-file-feature",
+  "prompt": "Add src/retryPolicy.ts exporting RetryPolicy and executeWithRetry. Wire src/client.ts fetchValue through it. Retry only rejected attempts, stop after maxAttempts, and preserve the final error.",
+  "fixture_directory": "fixture",
+  "oracle_patch": "oracle.patch",
+  "allowed_change_globs": [
+    "src/**"
+  ],
+  "forbidden_change_globs": [
+    ".genesis/**",
+    "tests/**",
+    "Cargo.toml",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "required_paths": [
+    "src/client.ts",
+    "src/retryPolicy.ts"
+  ],
+  "agent_timeout_seconds": 300,
+  "validation_commands": [
+    {
+      "id": "typecheck",
+      "argv": [
+        "node",
+        "{repository}/genesis/node_modules/typescript/bin/tsc",
+        "-p",
+        "tsconfig.json"
+      ],
+      "timeout_seconds": 30
+    },
+    {
+      "id": "tests",
+      "argv": [
+        "node",
+        "dist/tests/client.test.js"
+      ],
+      "timeout_seconds": 15
+    }
+  ],
+  "tags": [
+    "typescript",
+    "multi-file-feature",
+    "baseline-v1"
+  ]
+}

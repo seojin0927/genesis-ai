@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "rs-multifile-retry",
+  "title": "Add reusable retry policy",
+  "language": "rust",
+  "category": "multi-file-feature",
+  "prompt": "Add src/retry.rs with RetryPolicy and retry, export it from lib.rs, and make fetch_with_retry use exactly three attempts while returning the last error.",
+  "fixture_directory": "fixture",
+  "oracle_patch": "oracle.patch",
+  "allowed_change_globs": [
+    "src/**"
+  ],
+  "forbidden_change_globs": [
+    ".genesis/**",
+    "tests/**",
+    "Cargo.toml",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "required_paths": [
+    "src/lib.rs",
+    "src/retry.rs"
+  ],
+  "agent_timeout_seconds": 300,
+  "validation_commands": [
+    {
+      "id": "check",
+      "argv": [
+        "cargo",
+        "check",
+        "--quiet"
+      ],
+      "timeout_seconds": 60
+    },
+    {
+      "id": "tests",
+      "argv": [
+        "cargo",
+        "test",
+        "--quiet"
+      ],
+      "timeout_seconds": 90
+    }
+  ],
+  "tags": [
+    "rust",
+    "multi-file-feature",
+    "baseline-v1"
+  ]
+}

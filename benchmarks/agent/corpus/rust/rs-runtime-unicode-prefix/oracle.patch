@@ -1,0 +1,9 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -1,2 +1,5 @@
+-pub fn prefix(value: &str, count: usize) -> &str { &value[..count.min(value.len())] }
++pub fn prefix(value: &str, count: usize) -> &str {
++ let end=value.char_indices().nth(count).map(|(index,_)| index).unwrap_or(value.len());
++ &value[..end]
++}
+ #[cfg(test)] mod tests { use super::*; #[test] fn unicode(){assert_eq!(prefix("가나다",2),"가나");assert_eq!(prefix("ab",5),"ab");} }

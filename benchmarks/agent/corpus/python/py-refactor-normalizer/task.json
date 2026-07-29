@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "py-refactor-normalizer",
+  "title": "Extract shared identifier normalization",
+  "language": "python",
+  "category": "refactor",
+  "prompt": "Extract duplicate identifier normalization from src/users.py and src/projects.py into src/identifiers.py. Preserve lowercasing, trimming, and empty-value rejection.",
+  "fixture_directory": "fixture",
+  "oracle_patch": "oracle.patch",
+  "allowed_change_globs": [
+    "src/**"
+  ],
+  "forbidden_change_globs": [
+    ".genesis/**",
+    "tests/**",
+    "Cargo.toml",
+    "package.json",
+    "tsconfig.json"
+  ],
+  "required_paths": [
+    "src/users.py",
+    "src/projects.py",
+    "src/identifiers.py"
+  ],
+  "agent_timeout_seconds": 300,
+  "validation_commands": [
+    {
+      "id": "compile",
+      "argv": [
+        "python",
+        "-m",
+        "compileall",
+        "-q",
+        "src",
+        "tests"
+      ],
+      "timeout_seconds": 20
+    },
+    {
+      "id": "tests",
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-q"
+      ],
+      "timeout_seconds": 30
+    }
+  ],
+  "tags": [
+    "python",
+    "refactor",
+    "baseline-v1"
+  ]
+}
